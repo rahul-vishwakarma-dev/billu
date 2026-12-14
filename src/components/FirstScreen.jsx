@@ -45,11 +45,11 @@ export default function FirstScreen({ onNext }) {
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: 1, duration: 0.8 }}
                 >
-                    I have something{" "}
+                    रिया, तुम्हारे लिए कुछ{" "}
                     <span className="font-bold bg-gradient-to-r from-pink-400 to-purple-400 bg-clip-text text-transparent">
-                        special
+                        ख़ास
                     </span>{" "}
-                    to tell you...
+                    है...
                 </motion.h1>
 
                 {/* Subtitle */}
@@ -59,7 +59,7 @@ export default function FirstScreen({ onNext }) {
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: 1.5, duration: 0.8 }}
                 >
-                    Something that will change everything✨
+                    हमारी कहानी, थोड़ी-सी यहाँ भी ✨
                 </motion.p>
 
                 <motion.div
@@ -72,7 +72,7 @@ export default function FirstScreen({ onNext }) {
                         className="bg-gradient-to-r from-pink-500 to-purple-600 hover:from-pink-600 hover:to-purple-700 text-white px-8 py-4 text-lg font-semibold rounded-full pulse-glow transition-all duration-300 hover:scale-105 shadow-lg flex items-center justify-center mx-auto"
                     >
                         <Heart className="w-5 h-5 mr-2" />
-                        Tap to Begin
+                        शुरू करें
                     </button>
                 </motion.div>
             </div>

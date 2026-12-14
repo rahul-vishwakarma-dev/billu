@@ -10,76 +10,12 @@ import "swiper/css/effect-coverflow"
 import "swiper/css/pagination"
 import "swiper/css/navigation"
 import FlipPhotoCard from "./FlipPhotoCard"
+import { photos } from "@/data/photoStories"
 
 export default function PhotoScreen({ onNext }) {
     const [showButton, setShowButton] = useState(false)
-    const [photos, setPhotos] = useState([])
     const [activePhotoId, setActivePhotoId] = useState(null)
     const [swiperRef, setSwiperRef] = useState(null)
-
-    useEffect(() => {
-        // Optimized image loading - stops when no more images are found
-        const loadImages = async () => {
-            try {
-                const imageExtensions = ['.jpg', '.jpeg', '.png', '.webp', '.gif']
-                const photos = []
-                let consecutiveNotFound = 0
-                const maxConsecutiveNotFound = 3 // Stop after 3 consecutive not found
-                
-                // Start from 1 and continue until we hit consecutive failures
-                for (let i = 1; consecutiveNotFound < maxConsecutiveNotFound; i++) {
-                    let found = false
-                    
-                    // Try each extension for this number
-                    for (const ext of imageExtensions) {
-                        const imagePath = `/images/${i}${ext}`
-                        try {
-                            // Test if image exists by creating an Image object
-                            const img = new Image()
-                            await new Promise((resolve, reject) => {
-                                img.onload = () => resolve()
-                                img.onerror = () => reject()
-                                img.src = imagePath
-                            })
-                            photos.push({
-                                id: i,
-                                src: imagePath,
-                            })
-                            found = true
-                            consecutiveNotFound = 0 // Reset counter
-                            break // Found this number, move to next
-                        } catch (error) {
-                            // Image doesn't exist, continue to next extension
-                        }
-                    }
-                    
-                    if (!found) {
-                        consecutiveNotFound++
-                    }
-                    
-                    // Safety check to prevent infinite loops
-                    if (i > 50) {
-                        console.warn('Stopped image loading at 50 to prevent infinite loop')
-                        break
-                    }
-                }
-                
-                console.log(`✅ Found ${photos.length} images:`, photos.map(p => p.src))
-                setPhotos(photos)
-            } catch (error) {
-                console.error('Error loading images:', error)
-                // Fallback to original hardcoded array if dynamic loading fails
-                setPhotos([
-                    { id: 1, src: "/images/1.jpg" },
-                    { id: 2, src: "/images/2.jpg" },
-                    { id: 3, src: "/images/3.jpg" },
-                    { id: 4, src: "/images/4.jpg" },
-                ])
-            }
-        }
-
-        loadImages()
-    }, [])
 
     useEffect(() => {
         // Show button after a delay
@@ -98,20 +34,16 @@ export default function PhotoScreen({ onNext }) {
     }, [photos, activePhotoId])
 
     const handleCardClick = (photoId) => {
-        console.log(`Clicked photo ${photoId}`)
         setActivePhotoId(photoId)
         // Find the index of the clicked photo and slide to it
         const photoIndex = photos.findIndex(photo => photo.id === photoId)
-        console.log(`Photo index: ${photoIndex}`)
         if (swiperRef && photoIndex !== -1) {
-            console.log(`Sliding to index ${photoIndex}`)
             swiperRef.slideTo(photoIndex)
         }
     }
 
     const handleFlip = (photoId, isFlipped) => {
         // Optional: You can add additional logic here if needed
-        console.log(`Photo ${photoId} flipped: ${isFlipped}`)
     }
 
     return (
@@ -131,7 +63,7 @@ export default function PhotoScreen({ onNext }) {
                 transition={{ delay: 0.3, duration: 1 }}
             >
                 <h1 className="text-2xl md:text-3xl text-pink-200 leading-relaxed mb-4 font-semibold">
-                    From the first day I met you, life became <span className="text-pink-400 font-bold">brighter...</span>
+                    तुमसे मिलने के बाद, हर दिन <span className="text-pink-400 font-bold">ख़ूबसूरत हो गया...</span>
                 </h1>
 
                 <motion.p
@@ -140,7 +72,7 @@ export default function PhotoScreen({ onNext }) {
                     animate={{ opacity: 1 }}
                     transition={{ delay: 1 }}
                 >
-                    You've made every moment so special 💕
+                    हमारी पहली मुलाक़ात, तस्वीरों में 💕
                 </motion.p>
                 
                 <motion.p
@@ -149,7 +81,7 @@ export default function PhotoScreen({ onNext }) {
                     animate={{ opacity: 1 }}
                     transition={{ delay: 1.5 }}
                 >
-                    Click side photos to select • Click center photo to read story ✨
+                    बगल वाली फ़ोटो पर टैप करो • बीच वाली पर टैप करो तो कहानी खुलेगी ✨
                 </motion.p>
             </motion.div>
 
@@ -177,7 +109,6 @@ export default function PhotoScreen({ onNext }) {
                         }}
                         onSlideChange={(swiper) => {
                             const activeIndex = swiper.activeIndex
-                            console.log(`Swiper slide changed to index: ${activeIndex}`)
                             if (photos[activeIndex]) {
                                 setActivePhotoId(photos[activeIndex].id)
                             }
@@ -219,7 +150,7 @@ export default function PhotoScreen({ onNext }) {
                     animate={{ opacity: [0.6, 1, 0.6] }}
                     transition={{ duration: 2, repeat: Number.POSITIVE_INFINITY }}
                 >
-                    Now for the most important part...
+                    अभी और भी है...
                 </motion.p>
 
                 <button
@@ -227,7 +158,7 @@ export default function PhotoScreen({ onNext }) {
                     className="bg-gradient-to-r from-pink-500 to-purple-600 hover:from-pink-600 hover:to-purple-700 text-white px-8 py-4 text-lg font-semibold rounded-full transition-all duration-300 hover:scale-105 shadow-lg flex items-center justify-center mx-auto pointer-events-auto"
                 >
                     <Heart className="w-5 h-5 mr-2 fill-current heartbeat-animation" />
-                    See the Message
+                    आगे चलो
                     <ArrowRight className="w-5 h-5 ml-2" />
                 </button>
             </motion.div>

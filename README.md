@@ -8,8 +8,8 @@
 
 ## Features
 
-- Multi-step flow: first screen question balloons photo stories finale
-- Flip photo cards with storytelling captions (`src/data/photoStories.js`)
+- Multi-step flow: first screen, questions, balloons, our timeline, photo stories, open-when cards, stickers, final letter
+- Real photos with Hindi stories from "हमारी कहानी"; all content lives in `src/data/photoStories.js`
 - Confetti, SweetAlert2 dialogs, GIF reactions and background audio
 - Smooth entrance animations with Motion; Swiper carousels
 

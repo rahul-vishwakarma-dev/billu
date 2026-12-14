@@ -75,7 +75,7 @@ export default function BalloonsScreen({ onNext }) {
         transition={{ delay: 0.5, duration: 1 }}
       >
         <h1 className="text-3xl md:text-4xl text-pink-200 leading-tight font-semibold">
-          This is what I want to say for <span className="text-pink-400 font-bold">so long...</span>
+          जो हर रोज़ कहता हूँ, <span className="text-pink-400 font-bold">फिर से...</span>
         </h1>
         <motion.p
           className="text-pink-300/80 text-lg mt-4 italic"
@@ -83,7 +83,7 @@ export default function BalloonsScreen({ onNext }) {
           animate={{ opacity: 1 }}
           transition={{ delay: 1 }}
         >
-          Watch the balloons carry my message to you
+          ये गुब्बारे मेरी बात तुम तक ले आए
         </motion.p>
       </motion.div>
 
@@ -111,7 +111,7 @@ export default function BalloonsScreen({ onNext }) {
           animate={{ opacity: [0.5, 1, 0.5] }}
           transition={{ duration: 2, repeat: Infinity }}
         >
-          There's more I want to show you...
+          अब चलो, हमारी कहानी देखते हैं...
         </motion.p>
 
         <motion.button
@@ -122,7 +122,7 @@ export default function BalloonsScreen({ onNext }) {
           }}
         >
           <Heart className="w-5 h-5 mr-2 fill-current" />
-          Continue
+          आगे चलो
           <ArrowRight className="w-5 h-5 ml-2" />
         </motion.button>
       </motion.div>

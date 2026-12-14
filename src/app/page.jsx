@@ -8,6 +8,9 @@ import BalloonsScreen from "@/components/BalloonsScreen"
 import PhotoScreen from "@/components/PhotoScreen"
 import FinalScreen from "@/components/FinalScreen"
 import CuteLoader from "@/components/CuteLoader"
+import JourneyScreen from "@/components/JourneyScreen"
+import NotesScreen from "@/components/NotesScreen"
+import StickerScreen from "@/components/StickerScreen"
 
 export default function ProposalSite() {
   const [currentScreen, setCurrentScreen] = useState("loader")
@@ -24,6 +27,7 @@ export default function ProposalSite() {
 
   const nextScreen = (screen) => {
     setCurrentScreen(screen)
+    window.scrollTo({ top: 0 })
   }
 
   return (
@@ -37,7 +41,7 @@ export default function ProposalSite() {
         {currentScreen === "question1" && (
           <QuestionScreen
             key="question1"
-            question="Do you like surprises?"
+            question="क्या तुम्हें surprises पसंद हैं?"
             onYes={() => nextScreen("question2")}
             isFirst={true}
           />
@@ -46,15 +50,21 @@ export default function ProposalSite() {
         {currentScreen === "question2" && (
           <QuestionScreen
             key="question2"
-            question="Do you like me?"
+            question="और अपना मुन्नू पसंद है?"
             onYes={() => nextScreen("balloons")}
             isFirst={false}
           />
         )}
 
-        {currentScreen === "balloons" && <BalloonsScreen key="balloons" onNext={() => nextScreen("photos")} />}
+        {currentScreen === "balloons" && <BalloonsScreen key="balloons" onNext={() => nextScreen("journey")} />}
 
-        {currentScreen === "photos" && <PhotoScreen key="photos" onNext={() => nextScreen("final")} />}
+        {currentScreen === "journey" && <JourneyScreen key="journey" onNext={() => nextScreen("photos")} />}
+
+        {currentScreen === "photos" && <PhotoScreen key="photos" onNext={() => nextScreen("notes")} />}
+
+        {currentScreen === "notes" && <NotesScreen key="notes" onNext={() => nextScreen("stickers")} />}
+
+        {currentScreen === "stickers" && <StickerScreen key="stickers" onNext={() => nextScreen("final")} />}
 
         {currentScreen === "final" && <FinalScreen key="final" />}
       </AnimatePresence>

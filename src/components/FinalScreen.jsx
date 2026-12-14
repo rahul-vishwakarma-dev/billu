@@ -12,18 +12,19 @@ export default function FinalScreen() {
   const [showOverlay, setShowOverlay] = useState(false)
   const messageRef = useRef(null)
 
-  const proposalMessage = `From the moment you came into my life, everything started to change.  
-You brought colors to my ordinary days, warmth to my silence, and a happiness I didn’t even know I was missing.  
+  const proposalMessage = `रिया,
 
-Every sunrise feels brighter because of you.  
-Every dream feels possible because you inspire me.  
-Every challenge feels easier because I imagine you by my side.  
+इंदौर में हमारी पहली मुलाक़ात जितनी ख़ास तुम्हारे लिए है, शायद उससे कई गुना ज़्यादा ख़ास मेरे लिए है। वो दो दिन मेरी ज़िंदगी के सबसे ख़ुशनुमा, सबसे सुखद पल थे।
 
-You are not just my friend, you’re the most special part of my life.  
-You make me smile, you make my heart race, and you make me want to be a better version of myself.  
+आज हमें साथ मिलकर लगभग दो साल हो गए हैं। इन दो सालों में हमने कितनी सारी यादें बनाईं, कितना कुछ साथ किया। साथ मिलकर बहुत ग्रो किया, बहुत कुछ साथ लड़ा, साथ झेला। झगड़े भी हुए, फिर प्यार भी उतना ही बढ़ा, और समझ भी गहरी हुई।
 
-I don’t know what the future holds, but I know one thing for sure.
-I want that future with you.`
+तुम्हारी ख़ुशी मेरे लिए सबसे ऊपर है।
+भोलेनाथ तुम्हें हमेशा ऐसे ही हँसता-मुस्कुराता रखें।
+
+Thank you so much for being in my life.
+
+चलो, मेरे बिल्लू।
+तुम्हारा मुन्नू`
 
   useEffect(() => {
     if (cardOpen && !typingComplete) {
@@ -103,7 +104,7 @@ I want that future with you.`
               </motion.div>
 
               <h1 className="text-3xl md:text-4xl text-pink-200 mb-8 leading-tight font-semibold">
-                This is just for <span className="text-pink-400 font-bold">you...</span>
+                ये सिर्फ़ <span className="text-pink-400 font-bold">तुम्हारे लिए...</span>
               </h1>
 
               <div
@@ -121,7 +122,7 @@ I want that future with you.`
                 >
                   <Heart className="w-12 h-12 text-pink-500 mx-auto mb-4 fill-current" />
                 </motion.div>
-                <p className="text-lg text-pink-300">Tap to see what’s inside</p>
+                <p className="text-lg text-pink-300">टैप करो, अंदर क्या है</p>
               </div>
             </motion.div>
           ) : (
@@ -174,7 +175,7 @@ I want that future with you.`
               <motion.h2
                 className="text-2xl md:text-3xl bg-gradient-to-r from-pink-400 to-purple-400 bg-clip-text text-transparent mt-10 mb-8 font-semibold"
               >
-                So, Will you be mine forever?
+                तो, हमेशा ऐसे ही साथ रहोगी ना?
               </motion.h2>
 
               <motion.button
@@ -182,7 +183,7 @@ I want that future with you.`
                 className="bg-gradient-to-r from-pink-500 to-purple-600 hover:from-pink-600 hover:to-purple-700 text-white px-8 py-4 text-xl font-semibold rounded-full transition-all duration-300 hover:scale-105 shadow-2xl flex items-center justify-center mx-auto"
               >
                 <Heart className="w-5 h-5 mr-2 fill-current" />
-                Yes, forever!
+                हाँ, हमेशा!
                 <Heart className="w-5 h-5 ml-2 fill-current" />
               </motion.button>
 
@@ -264,12 +265,15 @@ I want that future with you.`
               transition={{ delay: 2.5, duration: 1 }}
             >
               <h1 className="text-3xl md:text-4xl font-bold bg-gradient-to-r from-pink-400 to-purple-400 bg-clip-text text-transparent mb-2 leading-tight">
-                Let's make it worth it...
+                हमारी कहानी का अगला पन्ना...
               </h1>
               <motion.p
                 className="text-3xl md:text-4xl text-pink-300 font-semibold"
               >
-                Forever✨
+                साथ लिखेंगे ✨
+              </motion.p>
+              <motion.p className="text-pink-200/70 mt-6" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 4 }}>
+                तुम्हारा मुन्नू ❤️
               </motion.p>
             </motion.div>
           </motion.div>

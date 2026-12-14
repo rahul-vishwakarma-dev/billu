@@ -1,49 +1,170 @@
-// Photo stories data structure
-// This file will contain all the stories mapped to photo IDs
-// Each photo can have a custom story, or it will use a default one
+// Our real memories, in the order they happened.
+// Text comes from "हमारी कहानी" (The Book of Us). Keep it word for word.
 
-export const photoStories = {
-  // Custom stories for specific photos
-  1: {
-    title: "Our First Meeting",
-    story: "The moment I first saw you, everything changed. Your smile lit up the entire room, and I knew right then that you were someone special. That day marked the beginning of our beautiful journey together.",
-    date: "January 15, 2023",
-    mood: "Nervous but excited"
+export const photos = [
+  {
+    id: 1,
+    src: "/images/1.jpg",
+    title: "एक तस्वीर",
+    story:
+      "तुम्हें तीन इमली छोड़कर लौटते हुए मैंने बस एक तस्वीर ली थी। वो दिन बहुत सुंदर, बहुत सुहाना था, जैसे सभी भगवानों के आशीर्वाद से भरा हो। थोड़ा पछतावा है कि मैंने बस एक ही फ़ोटो ली। पर ये एक फ़ोटो मेरे लिए करोड़ों फ़ोटो के बराबर है।",
+    date: "9 नवंबर 2024 · सुबह 8:25",
+    place: "इंदौर",
   },
-  2: {
-    title: "Our First Date",
-    story: "Remember that cozy café where we spent hours talking? We lost track of time because every word you said was like music to my ears. That's when I realized I was falling for you.",
-    date: "February 3, 2023",
-    mood: "Butterflies in my stomach"
+  {
+    id: 2,
+    src: "/images/2.jpg",
+    title: "पहली मुलाक़ात",
+    story:
+      "प्लेटफ़ॉर्म 5 पर इंदौर-भोपाल पैसेंजर ट्रेन पूरी खाली खड़ी थी, सुबह के 5:30 थे और हल्की ठंड थी। पूरे रास्ते तुम फ़ोन पर बताती रहीं कि खंभा नंबर शायद 54 है।",
+    quote: "उस ख़ामोशी को भरने की ज़रूरत ही नहीं थी, हमारा एक-दूसरे के पास होना ही काफ़ी था।",
+    date: "9 नवंबर 2024 · सुबह 5:30",
+    place: "इंदौर जंक्शन, प्लेटफ़ॉर्म 5",
   },
-  3: {
-    title: "The Adventure Day",
-    story: "That hiking trip where we got lost but found ourselves instead. You made even getting lost feel like an adventure. Your laughter echoing through the mountains is still my favorite sound.",
-    date: "March 20, 2023",
-    mood: "Adventurous and carefree"
+  {
+    id: 3,
+    src: "/images/3.jpg",
+    title: "हमारी पहली सवारी",
+    story:
+      "TVS Sports, MP09 XB 0303. किराए की बाइक, और उस पर हम दोनों पहली बार साथ बैठे।",
+    date: "9 नवंबर 2024",
+    place: "Bike on Rent, इंदौर",
   },
-  4: {
-    title: "The Rainy Day",
-    story: "When we got caught in the rain and danced in the puddles like kids. You turned what could have been a disaster into one of the most magical moments of my life. That's when I knew you were my person.",
-    date: "April 8, 2023",
-    mood: "Playful and romantic"
+  {
+    id: 4,
+    src: "/images/4.jpg",
+    title: "सबसे पहले, गणेश जी",
+    story:
+      "कहते हैं, हर शुभ काम से पहले गणेश जी को याद किया जाता है। शायद इसीलिए, पहली बार मिलकर हम सबसे पहले उन्हीं के दरबार पहुँचे, खजराना।",
+    quote: "हमारे रिश्ते की शुरुआत गणेश जी के आशीर्वाद से हुई, इस बात की ख़ुशी मुझे हमेशा रहेगी।",
+    date: "9 नवंबर 2024",
+    place: "खजराना, इंदौर",
   },
-  
-  // Default story template for photos without custom stories
-  default: {
-    title: "A Beautiful Memory",
-    story: "This photo captures one of the countless moments that make me smile. Every memory with you is precious, and this one holds a special place in my heart. Thank you for all the beautiful moments.",
-    date: "A special day",
-    mood: "Grateful and happy"
-  }
-}
+  {
+    id: 5,
+    src: "/images/5.jpg",
+    title: "मंदिर की शांति",
+    story:
+      "तुम मेरे सीधे हाथ की तरफ़ बैठ गईं, मेरा हाथ थामे बातें करती रहीं, और धीरे से अपना सिर मेरे कंधे पर रख दिया। आसपास मंदिर की शांति, और मेरे कंधे पर तुम।",
+    date: "9 नवंबर 2024",
+    place: "खजराना, इंदौर",
+  },
+  {
+    id: 6,
+    src: "/images/6.jpg",
+    title: "खजराना",
+    story:
+      "दोपहर के 12-साढ़े 12 बज चुके थे, धूप तेज़ हो गई थी। हम फिर बाइक पर निकले, तुम पीछे से मैप पर रास्ता बताती रहीं, और मैं चलता रहा।",
+    quote: "खजराना का एक-एक लम्हा मेरे लिए बहुत कीमती है।",
+    date: "9 नवंबर 2024 · दोपहर",
+    place: "खजराना, इंदौर",
+  },
+  {
+    id: 7,
+    src: "/images/7.jpg",
+    title: "पहला कुनाफ़ा",
+    story:
+      "मेरी ज़िंदगी का पहला कुनाफ़ा, और जितना मैं समझता हूँ, शायद तुम्हारा भी। पहला कौर मैंने तुम्हें खिलाया, फिर ख़ुद खाया। उसके बाद मैं कभी कुनाफ़ा नहीं खा पाया, और जब भी मैंने तुम्हें ऑफ़र किया, तुमने हमेशा मना कर दिया।",
+    date: "9 नवंबर 2024 · शाम 7:35",
+    place: "मेघदूत चौपाटी, विजयनगर",
+  },
+  {
+    id: 8,
+    src: "/images/8.jpg",
+    title: "रोल्स से ठीक पहले",
+    story:
+      "मैं कहता रहा कि मैं पे करता हूँ, पर पे तुमने किया। रोल्स को आधा-आधा तोड़ा और साथ खाया। मैं बहुत ग्रेटफ़ुल हूँ कि मैंने वो पल कैमरे में कैद कर लिया।",
+    date: "9 नवंबर 2024 · रात 8:05",
+    place: "विजयनगर, इंदौर",
+  },
+  {
+    id: 9,
+    src: "/images/9.jpg",
+    title: "पहले दिन की आख़िरी तस्वीर",
+    story:
+      "रैपिडो वाले का इंतज़ार करते हुए हमने ये तस्वीर ली, हमारे पहली बार मिलने के दिन की आख़िरी तस्वीर। उस थकी हुई, नींद भरी रात की ये तस्वीर मेरे लिए बहुत ख़ास है।",
+    quote: "हमारा पहला दिन बहुत अच्छा रहा, और उसके लिए मैं बहुत-बहुत ग्रेटफ़ुल हूँ।",
+    date: "9 नवंबर 2024 · रात",
+    place: "इंदौर",
+  },
+  {
+    id: 10,
+    src: "/images/10.jpg",
+    title: "दूसरा दिन",
+    story:
+      "दूसरे दिन मेरा प्लान था, तुम्हें भैया-भाभी से मिलवाना। सबको तुमसे मिलकर बहुत अच्छा लगा, और तुम्हारे जाने के बाद भी सबने तुम्हारी बहुत तारीफ़ की। भाभी ने तुम्हारे लिए पूरन पोली बनाई थी।",
+    date: "10 नवंबर 2024",
+    place: "शिप्रा, उज्जैन",
+  },
+  {
+    id: 11,
+    src: "/images/11.jpg",
+    title: "शिप्रा का दीया",
+    story:
+      "हमने 20 रुपये का दीया लिया, पैसे तुमने दिए। तेज़ ठंडी हवा में दीया जल ही नहीं रहा था, पर जैसे-तैसे हमने उसे जला लिया, और साथ मिलकर नदी में छोड़ दिया।",
+    quote: "उस दिन मैंने तुमसे पूजा करना सीखा।",
+    date: "10 नवंबर 2024",
+    place: "शिप्रा घाट, उज्जैन",
+  },
+  {
+    id: 12,
+    src: "/images/12.jpg",
+    title: "शिप्रा घाट",
+    story:
+      "एक-एक पल इतना सुंदर, सुहाना, पवित्र, परफ़ेक्ट लग रहा था, जैसे सब कुछ हमारे फ़ेवर में हो रहा हो। कोई इशू नहीं, बस एक सुकून और शांति हमारे बीच।",
+    date: "10 नवंबर 2024 · शाम 7:26",
+    place: "शिप्रा घाट, उज्जैन",
+  },
+  {
+    id: 13,
+    src: "/images/13.jpg",
+    title: "महाकाल के सामने",
+    story:
+      "ठीक 10-20 दिन पहले, जब मैं अकेला यहाँ आया था, मैंने महाकाल से कहा था, \"मेरी ज़िंदगी में एक अच्छा लाइफ़ पार्टनर भेज देना।\" और महाकाल की कृपा से मुझे वो लाइफ़ पार्टनर मिला, जिसके साथ मैं उन्हीं के दर्शन करने आया था।",
+    quote: "उज्जैन को सबसे ख़ास अगर कोई बनाता है, तो महाकाल, और उसके बाद, तुम्हारे साथ उज्जैन जाना।",
+    date: "10 नवंबर 2024",
+    place: "महाकालेश्वर, उज्जैन",
+  },
+  {
+    id: 14,
+    src: "/images/14.jpg",
+    title: "हम तब भी ऐसे थे",
+    story:
+      "देखो, कितना सटीक इत्तेफ़ाक़ है, बचपन की इस तस्वीर में हम दोनों ने एक ही रंग पहना है, आसमानी नीला।",
+    quote: "रिया, हमारा रंग तो बचपन से ही एक था, बस मिलना बाक़ी था।",
+    date: "बचपन",
+    place: "",
+  },
+]
 
-// Helper function to get story for a photo
-export const getPhotoStory = (photoId) => {
-  return photoStories[photoId] || photoStories.default
-}
+export const getPhotoStory = (photoId) => photos.find((p) => p.id === photoId)
 
-// Helper function to get all available stories
-export const getAllStories = () => {
-  return photoStories
-}
+// From the "Happy Birthday" page of the book
+export const nicknames = [
+  "मेरे बिल्लू", "मेरी बिल्लो रानी", "छुटकू बम", "छोटा पैकेट बड़ा धमाका", "बौना बिल्ला",
+  "बदमाश बिल्लू", "चिलगोजा", "मेरा राजा बेटा", "मेरी लाडो", "मेरी रज्जो",
+  "मेरा मोतीचूर का लड्डू", "मेरा गोल-मटोल आटे का गोला", "मेरी रसमलाई", "मेरी क्यूटी पाई",
+  "मेरी 5 फ़ुट की बौनी बुटकी", "बौनी", "टिंगू मास्टर", "बागड़ बिल्ला", "जंगली बिल्ली",
+  "मेरा बच्चा", "मेरा नन्हा-मुन्ना", "मेरा नन्हा-मुन्ना बेबी",
+]
+
+// Lines from the book, one per little card
+export const heartNotes = [
+  { front: "जब तुम्हें याद आए कि तुम कितनी ख़ास हो", back: "उन दो दिनों में, तुम्हारे साथ, मुझे पहली बार पता चला कि ये दुनिया कितनी ख़ूबसूरत, कितनी हसीन है।" },
+  { front: "जब तुम उदास हो", back: "तुम्हारी ख़ुशी मेरे लिए सबसे ऊपर है। तुम ख़ुश, तो मैं ख़ुश।" },
+  { front: "जब तुम्हें उड़ना हो", back: "तुम मेरे लिए एक आज़ाद परिंदे जैसी हो। मैंने तुम्हें हमेशा बेइंतहा सपोर्ट किया है, और हमेशा करता रहूँगा।" },
+  { front: "जब तुम सोचो कि मैंने भोलेनाथ से क्या माँगा", back: "जैसा मैंने माँगा था, हूबहू वैसा, एक एंटीक पीस, उन्होंने तुम्हें मेरी झोली में भर दिया।" },
+  { front: "जब हम झगड़ें", back: "बिखरना नहीं है, टूटना नहीं है, एक-दूसरे से झगड़ना नहीं है।" },
+  { front: "जब तुम मुझे पुकारो", back: "मुझे \"मुन्नू\" बोलती रहा करो। तुम्हारे मुँह से \"मेरे प्यारे मुन्नू\" सुनना मुझे बहुत अच्छा लगता है।" },
+]
+
+// Our journey, in order
+export const journey = [
+  { date: "22 अक्टूबर 2024", title: "हमारी कहानी शुरू हुई", text: "वो दिन जिससे हमने अपनी गिनती शुरू की।" },
+  { date: "9 नवंबर 2024 · सुबह 5:30", title: "पहली मुलाक़ात", text: "इंदौर जंक्शन, प्लेटफ़ॉर्म 5. तुम भोपाल से पूरी रात ट्रेन में जागती हुई आईं।" },
+  { date: "9 नवंबर 2024", title: "खजराना", text: "सबसे पहले गणेश जी का आशीर्वाद लिया।" },
+  { date: "9 नवंबर 2024 · दोपहर", title: "कर्णावती भोजनालय", text: "₹200 × 2 के टोकन, सीरा, कढ़ी, सब्ज़ी, पूड़ी, रोटी।" },
+  { date: "9 नवंबर 2024 · शाम", title: "मेघदूत चौपाटी", text: "पहला कुनाफ़ा, और रोल्स आधे-आधे।" },
+  { date: "10 नवंबर 2024", title: "उज्जैन", text: "भैया-भाभी से मिलना, शिप्रा का दीया, और महाकाल के दर्शन।" },
+  { date: "आज", title: "लगभग दो साल", text: "कितनी सारी यादें, साथ मिलकर बहुत ग्रो किया, झगड़े भी हुए, फिर प्यार भी उतना ही बढ़ा।" },
+]

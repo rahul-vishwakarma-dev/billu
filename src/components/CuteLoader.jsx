@@ -36,7 +36,7 @@ export default function CuteLoader() {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.5 }}
             >
-                Something special is coming...
+                कुछ ख़ास आ रहा है...
             </motion.h2>
 
             <motion.div

@@ -2,13 +2,12 @@
 
 import { useState, useEffect } from "react"
 import { motion } from "framer-motion"
-import { Heart, Calendar, Smile } from "lucide-react"
+import { Heart, Calendar, MapPin } from "lucide-react"
 import Image from "next/image"
-import { getPhotoStory } from "@/data/photoStories"
 
 export default function FlipPhotoCard({ photo, index, isActive, onCardClick, onFlip }) {
     const [isFlipped, setIsFlipped] = useState(false)
-    const story = getPhotoStory(photo.id)
+    const story = photo
 
     // Reset flip state when card becomes inactive
     useEffect(() => {
@@ -26,7 +25,6 @@ export default function FlipPhotoCard({ photo, index, isActive, onCardClick, onF
     }
 
     const handleCardClick = () => {
-        console.log(`Card clicked - Photo ID: ${photo.id}, Is Active: ${isActive}`)
         if (onCardClick) {
             onCardClick(photo.id)
         }
@@ -52,7 +50,7 @@ export default function FlipPhotoCard({ photo, index, isActive, onCardClick, onF
                                 fill
                                 sizes="300px"
                                 src={photo.src}
-                                alt="Our memory"
+                                alt={story.title}
                                 className="w-full h-full object-cover"
                             />
                             
@@ -73,7 +71,7 @@ export default function FlipPhotoCard({ photo, index, isActive, onCardClick, onF
                             
                             {/* Photo number indicator */}
                             <div className="absolute top-3 left-3 bg-pink-500/80 backdrop-blur-sm text-white text-sm font-semibold px-2 py-1 rounded-full">
-                                #{photo.id}
+                                {story.title}
                             </div>
                         </div>
                     </motion.div>
@@ -87,9 +85,9 @@ export default function FlipPhotoCard({ photo, index, isActive, onCardClick, onF
                         animate={{ opacity: 1 }}
                         transition={{ delay: 0.2 }}
                     >
-                        <div className="p-6 h-full flex flex-col justify-between text-white">
+                        <div className="p-5 h-full flex flex-col justify-between text-white">
                             {/* Story content */}
-                            <div className="flex-1">
+                            <div className="flex-1 overflow-y-auto pr-1 pb-2" style={{ scrollbarWidth: "thin" }}>
                                 <motion.h3
                                     className="text-xl font-bold text-pink-300 mb-3"
                                     initial={{ y: 20, opacity: 0 }}
@@ -100,13 +98,18 @@ export default function FlipPhotoCard({ photo, index, isActive, onCardClick, onF
                                 </motion.h3>
                                 
                                 <motion.p
-                                    className="text-pink-100 leading-relaxed text-sm mb-4"
+                                    className="text-pink-100 leading-relaxed text-[15px] mb-4"
                                     initial={{ y: 20, opacity: 0 }}
                                     animate={{ y: 0, opacity: 1 }}
                                     transition={{ delay: 0.4 }}
                                 >
                                     {story.story}
                                 </motion.p>
+                                {story.quote && (
+                                    <p className="text-pink-300 text-sm font-semibold border-l-2 border-pink-400/60 pl-3 mb-2">
+                                        “{story.quote}”
+                                    </p>
+                                )}
                             </div>
 
                             {/* Story metadata */}
@@ -120,10 +123,12 @@ export default function FlipPhotoCard({ photo, index, isActive, onCardClick, onF
                                     <Calendar className="w-3 h-3 mr-2" />
                                     {story.date}
                                 </div>
-                                <div className="flex items-center text-pink-200 text-xs">
-                                    <Smile className="w-3 h-3 mr-2" />
-                                    {story.mood}
-                                </div>
+                                {story.place && (
+                                    <div className="flex items-center text-pink-200 text-xs">
+                                        <MapPin className="w-3 h-3 mr-2" />
+                                        {story.place}
+                                    </div>
+                                )}
                             </motion.div>
 
                             {/* Flip back hint */}

@@ -10,8 +10,8 @@ export default function QuestionScreen({ question, onYes, isFirst }) {
         if (isFirst) {
             // First question - "Do you like surprises?"
             await Swal.fire({
-                title: "But this one is special!",
-                text: "You need to open it... please?",
+                title: "पर ये वाला बहुत ख़ास है!",
+                text: "खोलो ना, बिल्लू... please?",
                 imageUrl: "/gif/please.gif",
                 imageAlt: "Please gif",
                 imageWidth: 150,
@@ -23,8 +23,8 @@ export default function QuestionScreen({ question, onYes, isFirst }) {
         } else {
             // Second question - "Do you like me?"
             await Swal.fire({
-                title: "Please say yes!",
-                text: "I really hope you do...",
+                title: "सच बोलो, बिल्लो रानी!",
+                text: "हाँ बोल दो ना...",
                 imageUrl: "/gif/tears.gif",
                 imageAlt: "Please gif",
                 imageWidth: 130,
